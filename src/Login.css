@@ -1,0 +1,58 @@
+.lg {
+  position: relative;
+  top: 100px; /* moves down */
+  margin: auto;
+  width: 400px;
+  padding: 40px;
+  border: 2px solid #03161e;
+  border-radius: 12px;
+  background: #ded4d4;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.lg h1 {
+  margin-bottom: 20px;
+  color: #03161e;
+  font-size: 26px;
+}
+
+.lg input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.lg input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+}
+
+.lg button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background: #007bff;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.lg button:hover {
+  background: #0056b3;
+  transform: scale(1.02);
+}
+
+.lg button:active {
+  background: #004494;
+}
