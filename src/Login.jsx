@@ -1,24 +1,41 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useContext } from "react";
+import axios from "axios";
+import { AuthContext } from "./services/context/AuthContext";
 
 function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+  const { handleLogin } = useContext(AuthContext);
 
-  const handleLogin = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    try {
+      // ✅ Add JSON headers here
+      const res = await axios.post(
+        "https://fsd-py.onrender.com/api/token/",
+        { username, password },
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
 
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-    const foundUser = users.find(
-      (u) => u.username === username && u.password === password
-    );
+      if (res.data && res.data.token) {
+        console.log("✅ Token from backend:", res.data.token);
 
-    if (foundUser) {
-      //alert("✅ Login successful!");
-      // navigate to dashboard (or home)
-      navigate("/home"); 
-    } else {
+        // Save user + token in context
+        handleLogin({ username }, res.data.token);
+
+        // Navigate to home
+        navigate("/home");
+      } else {
+        alert("❌ Login failed: token not received");
+      }
+    } catch (err) {
+      console.error("Login error:", err);
       alert("❌ Invalid username or password");
     }
   };
@@ -27,7 +44,7 @@ function LoginPage() {
     <div className="d-flex justify-content-center align-items-center vh-100 bg-light">
       <div className="card shadow p-4" style={{ width: "25rem" }}>
         <h3 className="text-center mb-4">Login</h3>
-        <form onSubmit={handleLogin}>
+        <form onSubmit={handleSubmit}>
           <div className="mb-3">
             <label className="form-label">Username</label>
             <input
